@@ -1,25 +1,49 @@
 {
   "schemaVersion": 1,
-  "dataVersion": "2025.03.15",
-  "lastUpdated": "2025-03-15T12:00:00Z",
+  "dataVersion": "2026.12.05",
+  "lastUpdated": "2026-12-05T21:11:53.742609Z",
   "parts": {
-    "blades": { "file": "parts/blades-v2.json", "version": 2, "count": 182 },
-    "ratchets": { "file": "parts/ratchets-v2.json", "version": 2, "count": 38 },
-    "bits": { "file": "parts/bits-v2.json", "version": 2, "count": 56 },
-    "accessories": { "file": "parts/accessories-v1.json", "version": 1, "count": 17 }
+    "blades": {
+      "file": "parts/blades-v2.json",
+      "version": 2,
+      "count": 22
+    },
+    "ratchets": {
+      "file": "parts/ratchets-v2.json",
+      "version": 2,
+      "count": 36
+    },
+    "bits": {
+      "file": "parts/bits-v2.json",
+      "version": 2,
+      "count": 44
+    },
+    "accessories": {
+      "file": "parts/accessories-v1.json",
+      "version": 2,
+      "count": 17
+    }
   },
   "meta": {
-    "competitive": { "file": "parts/meta/meta-v3.json", "version": 3 },
-    "bitCodeMap": { "file": "parts/meta/bit-code-map-v1.json", "version": 1 }
+    "competitive": {
+      "file": "parts/meta/meta-v3.json",
+      "version": 1,
+      "count": 0
+    },
+    "bitCodeMap": {
+      "file": "parts/meta/bit-code-map-v1.json",
+      "version": 1,
+      "count": 44
+    }
   },
   "minAppVersion": "1.0.0",
-  "changelog": "Initial release with complete BeybladeHub data: 182 blades, 38 ratchets, 56 bits, 17 accessories. Added competitive meta overlay from BBX-DB.",
+  "changelog": "Auto-generated from BeybladeHub scrape",
   "integrity": {
-    "blades-v2.json": "sha256:placeholder",
-    "ratchets-v2.json": "sha256:placeholder",
-    "bits-v2.json": "sha256:placeholder",
-    "accessories-v1.json": "sha256:placeholder",
-    "meta-v3.json": "sha256:placeholder",
-    "bit-code-map-v1.json": "sha256:placeholder"
+    "blades-v2.json": "sha256:6b2929d020a8dd00fb3119d07daed1e8a5a002ef1201c2e289e9a64bfda29345",
+    "ratchets-v2.json": "sha256:03d28a70246f9bca0c8ca530e8148109f6fae61f6d57ea5ba3ac8733fe03fb2c",
+    "bits-v2.json": "sha256:9da5ebba68e54c25539743f93c3833e4d439457f00d034dd99f622393efe7169",
+    "accessories-v1.json": "sha256:d8c5652ffe8a7be16826858a3bf4f66de7f6241b5bde3b091d20bbdb229e44c0",
+    "meta-v3.json": "sha256:03f40bdfa309c481d6eaef9245207645909a7d9b9919873d43dbc788e7629c96",
+    "bit-code-map-v1.json": "sha256:2c8078a79760302e4cc2bf1c0515c1c9ecd60930fed907c915e85b522dc46f03"
   }
 }

@@ -1,73 +1,553 @@
-﻿@[
-  { id:0-60,code:0-60,type:DEFENSE,height:60,contactPoints:0,weightClass:7-,includedProducts:[CX-10],isSimple:false,isMetal:false}
-,
-  {id:0-70,code:0-70,type:DEFENSE,height:70,contactPoints:0,weightClass:7=,includedProducts:[UX-14],isSimple:false,isMetal:false}
-,
-  {id:0-80,code:0-80,type:DEFENSE,height:80,contactPoints:0,weightClass:8-,includedProducts:[UX-12,CX-06],isSimple:false,isMetal:false}
-,
-  {id:1-50,code:1-50,type:ATTACK,height:50,contactPoints:1,weightClass:6-,includedProducts:[CX-13,CX-16,CX-00],isSimple:false,isMetal:false}
-,
-  {id:1-60,code:1-60,type:ATTACK,height:60,contactPoints:1,weightClass:6=,includedProducts:[BX-31,BX-35,UX-01,UX-04,UX-10,UX-13,CX-08,BX-00],isSimple:false,isMetal:false}
-,
-  {id:1-70,code:1-70,type:ATTACK,height:70,contactPoints:1,weightClass:6=,includedProducts:[UX-15],isSimple:false,isMetal:false}
-,
-  {id:1-80,code:1-80,type:ATTACK,height:80,contactPoints:1,weightClass:7-,includedProducts:[UX-05,UX-07,CX-17],isSimple:false,isMetal:false}
-,
-  {id:2-60,code:2-60,type:BALANCE,height:60,contactPoints:2,weightClass:6+,includedProducts:[BX-34,UX-07,UX-12,CX-06,BX-00],isSimple:false,isMetal:false}
-,
-  {id:2-70,code:2-70,type:BALANCE,height:70,contactPoints:2,weightClass:6+,includedProducts:[UX-09],isSimple:false,isMetal:false}
-,
-  {id:2-80,code:2-80,type:BALANCE,height:80,contactPoints:2,weightClass:7=,includedProducts:[BX-48],isSimple:false,isMetal:false}
-,
-  {id:3-60,code:3-60,type:ATTACK,height:60,contactPoints:3,weightClass:6+,includedProducts:[BX-01,BX-07,BX-14,BX-17,BX-21,BX-22,BX-24,BX-31,CX-00],isSimple:false,isMetal:false}
-,
-  {id:3-70,code:3-70,type:ATTACK,height:70,contactPoints:3,weightClass:6+,includedProducts:[BX-53,UX-02,UX-05,UX-17,BX-00],isSimple:false,isMetal:false}
-,
-  {id:3-80,code:3-80,type:ATTACK,height:80,contactPoints:3,weightClass:7=,includedProducts:[BX-04,BX-06,BX-08,BX-14,BX-16,BX-19,BX-20,BX-24],isSimple:false,isMetal:false}
-,
-  {id:3-85,code:3-85,type:ATTACK,height:85,contactPoints:3,weightClass:5-,includedProducts:[BX-55,BX-48,UX-10,UX-18,CX-05,CX-08,CX-17],isSimple:true,isMetal:false}
-,
-  {id:4-50,code:4-50,type:DEFENSE,height:50,contactPoints:4,weightClass:6=,includedProducts:[BX-49,UX-15],isSimple:false,isMetal:false}
-,
-  {id:4-55,code:4-55,type:DEFENSE,height:55,contactPoints:4,weightClass:5-,includedProducts:[CX-02,CX-05,CX-08,CX-15],isSimple:true,isMetal:false}
-,
-  {id:4-60,code:4-60,type:DEFENSE,height:60,contactPoints:4,weightClass:6+,includedProducts:[BX-02,BX-08,BX-14,BX-16,BX-20,BX-24,BX-35,UX-12],isSimple:false,isMetal:false}
-,
-  {id:4-70,code:4-70,type:DEFENSE,height:70,contactPoints:4,weightClass:6+,includedProducts:[],isSimple:false,isMetal:false}
-,
-  {id:5-60,code:5-60,type:DEFENSE,height:60,contactPoints:5,weightClass:6+,includedProducts:[BX-15,BX-21,BX-24,BX-26,BX-27,BX-37,CX-11],isSimple:false,isMetal:false}
-,
-  {id:5-70,code:5-70,type:DEFENSE,height:70,contactPoints:5,weightClass:7-,includedProducts:[BX-35,BX-39,UX-03,UX-04,CX-09,CX-18],isSimple:false,isMetal:false}
-,
-  {id:5-80,code:5-80,type:DEFENSE,height:80,contactPoints:5,weightClass:7+,includedProducts:[BX-16,BX-20,BX-24,BX-31,BX-35,BX-36,CX-08],isSimple:false,isMetal:false}
-,
-  {id:6-60,code:6-60,type:ATTACK,height:60,contactPoints:6,weightClass:6+,includedProducts:[BX-52,CX-01,CX-04],isSimple:false,isMetal:false}
-,
-  {id:6-70,code:6-70,type:ATTACK,height:70,contactPoints:6,weightClass:7-,includedProducts:[BX-45],isSimple:false,isMetal:false}
-,
-  {id:6-80,code:6-80,type:ATTACK,height:80,contactPoints:6,weightClass:7=,includedProducts:[CX-03,CX-04],isSimple:false,isMetal:false}
-,
-  {id:7-55,code:7-55,type:DEFENSE,height:55,contactPoints:7,weightClass:5+,includedProducts:[UX-18],isSimple:true,isMetal:false}
-,
-  {id:7-60,code:7-60,type:DEFENSE,height:60,contactPoints:7,weightClass:7=,includedProducts:[BX-48,UX-06,CX-05],isSimple:false,isMetal:false}
-,
-  {id:7-70,code:7-70,type:DEFENSE,height:70,contactPoints:7,weightClass:7+,includedProducts:[BX-46,UX-10,CX-08],isSimple:false,isMetal:false}
-,
-  {id:7-80,code:7-80,type:DEFENSE,height:80,contactPoints:7,weightClass:8-,includedProducts:[BX-39,CX-17],isSimple:false,isMetal:false}
-,
-  {id:8-70,code:8-70,type:BALANCE,height:70,contactPoints:8,weightClass:8-,includedProducts:[CX-14],isSimple:false,isMetal:false}
-,
-  {id:8-80,code:8-80,type:BALANCE,height:80,contactPoints:8,weightClass:8-,includedProducts:[],isSimple:false,isMetal:false}
-,
-  {id:9-60,code:9-60,type:ATTACK,height:60,contactPoints:9,weightClass:6+,includedProducts:[BX-23,BX-46,UX-05,UX-11],isSimple:false,isMetal:false}
-,
-  {id:9-65,code:9-65,type:ATTACK,height:65,contactPoints:9,weightClass:4+,includedProducts:[UX-16,CX-17],isSimple:true,isMetal:false}
-,
-  {id:9-70,code:9-70,type:ATTACK,height:70,contactPoints:9,weightClass:6+,includedProducts:[UX-07,UX-18,CX-06],isSimple:false,isMetal:false}
-,
-  {id:9-80,code:9-80,type:ATTACK,height:80,contactPoints:9,weightClass:7=,includedProducts:[BX-27,BX-31,BX-35,BX-48,CX-05,CX-12],isSimple:false,isMetal:false}
-,
-  {id:m-65,code:M-65,type:STAMINA,height:65,contactPoints:0,weightClass:-,includedProducts:[],isSimple:true,isMetal:true}
-,
-  {id:m-85,code:M-85,type:STAMINA,height:85,contactPoints:0,weightClass:11-,includedProducts:[BX-44,CX-11],isSimple:true,isMetal:true}
+[
+  {
+    "id": "0-60",
+    "code": "0-60",
+    "type": "DEFENSE",
+    "height": 60,
+    "contactPoints": 0,
+    "weightClass": "7-",
+    "includedProducts": [
+      "CX-10"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "0-70",
+    "code": "0-70",
+    "type": "DEFENSE",
+    "height": 70,
+    "contactPoints": 0,
+    "weightClass": "7=",
+    "includedProducts": [
+      "UX-14"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "0-80",
+    "code": "0-80",
+    "type": "DEFENSE",
+    "height": 80,
+    "contactPoints": 0,
+    "weightClass": "8-",
+    "includedProducts": [
+      "UX-12",
+      "CX-06"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "1-50",
+    "code": "1-50",
+    "type": "ATTACK",
+    "height": 50,
+    "contactPoints": 1,
+    "weightClass": "6-",
+    "includedProducts": [
+      "CX-13",
+      "CX-16",
+      "CX-00"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "1-60",
+    "code": "1-60",
+    "type": "ATTACK",
+    "height": 60,
+    "contactPoints": 1,
+    "weightClass": "6=",
+    "includedProducts": [
+      "BX-31",
+      "BX-35",
+      "UX-01",
+      "UX-04",
+      "UX-10",
+      "UX-13",
+      "CX-08",
+      "BX-00"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "1-70",
+    "code": "1-70",
+    "type": "ATTACK",
+    "height": 70,
+    "contactPoints": 1,
+    "weightClass": "6=",
+    "includedProducts": [
+      "UX-15"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "1-80",
+    "code": "1-80",
+    "type": "ATTACK",
+    "height": 80,
+    "contactPoints": 1,
+    "weightClass": "7-",
+    "includedProducts": [
+      "UX-05",
+      "UX-07",
+      "CX-17"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "2-60",
+    "code": "2-60",
+    "type": "BALANCE",
+    "height": 60,
+    "contactPoints": 2,
+    "weightClass": "6+",
+    "includedProducts": [
+      "BX-34",
+      "UX-07",
+      "UX-12",
+      "CX-06",
+      "BX-00"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "2-70",
+    "code": "2-70",
+    "type": "BALANCE",
+    "height": 70,
+    "contactPoints": 2,
+    "weightClass": "6+",
+    "includedProducts": [
+      "UX-09"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "2-80",
+    "code": "2-80",
+    "type": "BALANCE",
+    "height": 80,
+    "contactPoints": 2,
+    "weightClass": "7=",
+    "includedProducts": [
+      "BX-48"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "3-60",
+    "code": "3-60",
+    "type": "ATTACK",
+    "height": 60,
+    "contactPoints": 3,
+    "weightClass": "6+",
+    "includedProducts": [
+      "BX-01",
+      "BX-07",
+      "BX-14",
+      "BX-17",
+      "BX-21",
+      "BX-22",
+      "BX-24",
+      "BX-31",
+      "CX-00"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "3-70",
+    "code": "3-70",
+    "type": "ATTACK",
+    "height": 70,
+    "contactPoints": 3,
+    "weightClass": "6+",
+    "includedProducts": [
+      "BX-53",
+      "UX-02",
+      "UX-05",
+      "UX-17",
+      "BX-00"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "3-80",
+    "code": "3-80",
+    "type": "ATTACK",
+    "height": 80,
+    "contactPoints": 3,
+    "weightClass": "7=",
+    "includedProducts": [
+      "BX-04",
+      "BX-06",
+      "BX-08",
+      "BX-14",
+      "BX-16",
+      "BX-19",
+      "BX-20",
+      "BX-24"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "3-85",
+    "code": "3-85",
+    "type": "ATTACK",
+    "height": 85,
+    "contactPoints": 3,
+    "weightClass": "5-",
+    "includedProducts": [
+      "BX-55",
+      "BX-48",
+      "UX-10",
+      "UX-18",
+      "CX-05",
+      "CX-08",
+      "CX-17"
+    ],
+    "isSimple": true,
+    "isMetal": false
+  },
+  {
+    "id": "4-50",
+    "code": "4-50",
+    "type": "DEFENSE",
+    "height": 50,
+    "contactPoints": 4,
+    "weightClass": "6=",
+    "includedProducts": [
+      "BX-49",
+      "UX-15"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "4-55",
+    "code": "4-55",
+    "type": "DEFENSE",
+    "height": 55,
+    "contactPoints": 4,
+    "weightClass": "5-",
+    "includedProducts": [
+      "CX-02",
+      "CX-05",
+      "CX-08",
+      "CX-15"
+    ],
+    "isSimple": true,
+    "isMetal": false
+  },
+  {
+    "id": "4-60",
+    "code": "4-60",
+    "type": "DEFENSE",
+    "height": 60,
+    "contactPoints": 4,
+    "weightClass": "6+",
+    "includedProducts": [
+      "BX-02",
+      "BX-08",
+      "BX-14",
+      "BX-16",
+      "BX-20",
+      "BX-24",
+      "BX-35",
+      "UX-12"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "4-70",
+    "code": "4-70",
+    "type": "DEFENSE",
+    "height": 70,
+    "contactPoints": 4,
+    "weightClass": "6+",
+    "includedProducts": [],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "5-60",
+    "code": "5-60",
+    "type": "DEFENSE",
+    "height": 60,
+    "contactPoints": 5,
+    "weightClass": "6+",
+    "includedProducts": [
+      "BX-15",
+      "BX-21",
+      "BX-24",
+      "BX-26",
+      "BX-27",
+      "BX-37",
+      "CX-11"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "5-70",
+    "code": "5-70",
+    "type": "DEFENSE",
+    "height": 70,
+    "contactPoints": 5,
+    "weightClass": "7-",
+    "includedProducts": [
+      "BX-35",
+      "BX-39",
+      "UX-03",
+      "UX-04",
+      "CX-09",
+      "CX-18"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "5-80",
+    "code": "5-80",
+    "type": "DEFENSE",
+    "height": 80,
+    "contactPoints": 5,
+    "weightClass": "7+",
+    "includedProducts": [
+      "BX-16",
+      "BX-20",
+      "BX-24",
+      "BX-31",
+      "BX-35",
+      "BX-36",
+      "CX-08"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "6-60",
+    "code": "6-60",
+    "type": "ATTACK",
+    "height": 60,
+    "contactPoints": 6,
+    "weightClass": "6+",
+    "includedProducts": [
+      "BX-52",
+      "CX-01",
+      "CX-04"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "6-70",
+    "code": "6-70",
+    "type": "ATTACK",
+    "height": 70,
+    "contactPoints": 6,
+    "weightClass": "7-",
+    "includedProducts": [
+      "BX-45"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "6-80",
+    "code": "6-80",
+    "type": "ATTACK",
+    "height": 80,
+    "contactPoints": 6,
+    "weightClass": "7=",
+    "includedProducts": [
+      "CX-03",
+      "CX-04"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "7-55",
+    "code": "7-55",
+    "type": "DEFENSE",
+    "height": 55,
+    "contactPoints": 7,
+    "weightClass": "5+",
+    "includedProducts": [
+      "UX-18"
+    ],
+    "isSimple": true,
+    "isMetal": false
+  },
+  {
+    "id": "7-60",
+    "code": "7-60",
+    "type": "DEFENSE",
+    "height": 60,
+    "contactPoints": 7,
+    "weightClass": "7=",
+    "includedProducts": [
+      "BX-48",
+      "UX-06",
+      "CX-05"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "7-70",
+    "code": "7-70",
+    "type": "DEFENSE",
+    "height": 70,
+    "contactPoints": 7,
+    "weightClass": "7+",
+    "includedProducts": [
+      "BX-46",
+      "UX-10",
+      "CX-08"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "7-80",
+    "code": "7-80",
+    "type": "DEFENSE",
+    "height": 80,
+    "contactPoints": 7,
+    "weightClass": "8-",
+    "includedProducts": [
+      "BX-39",
+      "CX-17"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "8-70",
+    "code": "8-70",
+    "type": "BALANCE",
+    "height": 70,
+    "contactPoints": 8,
+    "weightClass": "8-",
+    "includedProducts": [
+      "CX-14"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "8-80",
+    "code": "8-80",
+    "type": "BALANCE",
+    "height": 80,
+    "contactPoints": 8,
+    "weightClass": "8-",
+    "includedProducts": [],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "9-60",
+    "code": "9-60",
+    "type": "ATTACK",
+    "height": 60,
+    "contactPoints": 9,
+    "weightClass": "6+",
+    "includedProducts": [
+      "BX-23",
+      "BX-46",
+      "UX-05",
+      "UX-11"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "9-65",
+    "code": "9-65",
+    "type": "ATTACK",
+    "height": 65,
+    "contactPoints": 9,
+    "weightClass": "4+",
+    "includedProducts": [
+      "UX-16",
+      "CX-17"
+    ],
+    "isSimple": true,
+    "isMetal": false
+  },
+  {
+    "id": "9-70",
+    "code": "9-70",
+    "type": "ATTACK",
+    "height": 70,
+    "contactPoints": 9,
+    "weightClass": "6+",
+    "includedProducts": [
+      "UX-07",
+      "UX-18",
+      "CX-06"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "9-80",
+    "code": "9-80",
+    "type": "ATTACK",
+    "height": 80,
+    "contactPoints": 9,
+    "weightClass": "7=",
+    "includedProducts": [
+      "BX-27",
+      "BX-31",
+      "BX-35",
+      "BX-48",
+      "CX-05",
+      "CX-12"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "m-65",
+    "code": "M-65",
+    "type": "STAMINA",
+    "height": 65,
+    "contactPoints": 0,
+    "weightClass": "-",
+    "includedProducts": [],
+    "isSimple": true,
+    "isMetal": true
+  },
+  {
+    "id": "m-85",
+    "code": "M-85",
+    "type": "STAMINA",
+    "height": 85,
+    "contactPoints": 0,
+    "weightClass": "11-",
+    "includedProducts": [
+      "BX-44",
+      "CX-11"
+    ],
+    "isSimple": true,
+    "isMetal": true
+  }
 ]

@@ -6,7 +6,7 @@
       "avgPlacement": 1.99,
       "sampleCount": 171,
       "tier": "S",
-      "lastUpdated": "2025-03-15T12:00:00Z"
+      "lastUpdated": "2026-12-05T21:11:27.082738Z"
     },
     {
       "bladeId": "wizardrod",
@@ -14,7 +14,7 @@
       "avgPlacement": 1.95,
       "sampleCount": 160,
       "tier": "S",
-      "lastUpdated": "2025-03-15T12:00:00Z"
+      "lastUpdated": "2026-12-05T21:11:27.082870Z"
     },
     {
       "bladeId": "aeropegasus",
@@ -22,15 +22,15 @@
       "avgPlacement": 1.86,
       "sampleCount": 79,
       "tier": "A",
-      "lastUpdated": "2025-03-15T12:00:00Z"
+      "lastUpdated": "2026-12-05T21:11:27.082942Z"
     },
     {
       "bladeId": "cobaltdragoon",
       "pickRate": 0.18,
-      "avgPlacement": 1.90,
+      "avgPlacement": 1.9,
       "sampleCount": 42,
       "tier": "A",
-      "lastUpdated": "2025-03-15T12:00:00Z"
+      "lastUpdated": "2026-12-05T21:11:27.082992Z"
     },
     {
       "bladeId": "silverwolf",
@@ -38,7 +38,7 @@
       "avgPlacement": 1.97,
       "sampleCount": 35,
       "tier": "A",
-      "lastUpdated": "2025-03-15T12:00:00Z"
+      "lastUpdated": "2026-12-05T21:11:27.083052Z"
     },
     {
       "bladeId": "drandagger",
@@ -46,23 +46,23 @@
       "avgPlacement": 1.94,
       "sampleCount": 32,
       "tier": "B",
-      "lastUpdated": "2025-03-15T12:00:00Z"
+      "lastUpdated": "2026-12-05T21:11:27.083136Z"
     },
     {
       "bladeId": "meteorgoon",
       "pickRate": 0.12,
-      "avgPlacement": 2.00,
+      "avgPlacement": 2.0,
       "sampleCount": 28,
       "tier": "B",
-      "lastUpdated": "2025-03-15T12:00:00Z"
+      "lastUpdated": "2026-12-05T21:11:27.083301Z"
     },
     {
       "bladeId": "wyvernhover",
       "pickRate": 0.09,
-      "avgPlacement": 2.00,
+      "avgPlacement": 2.0,
       "sampleCount": 21,
       "tier": "B",
-      "lastUpdated": "2025-03-15T12:00:00Z"
+      "lastUpdated": "2026-12-05T21:11:27.083407Z"
     },
     {
       "bladeId": "blast",
@@ -70,7 +70,7 @@
       "avgPlacement": 2.06,
       "sampleCount": 17,
       "tier": "C",
-      "lastUpdated": "2025-03-15T12:00:00Z"
+      "lastUpdated": "2026-12-05T21:11:27.083502Z"
     },
     {
       "bladeId": "bulletgriffon",
@@ -78,15 +78,15 @@
       "avgPlacement": 2.06,
       "sampleCount": 17,
       "tier": "C",
-      "lastUpdated": "2025-03-15T12:00:00Z"
+      "lastUpdated": "2026-12-05T21:11:27.083563Z"
     },
     {
       "bladeId": "phoenixwing",
       "pickRate": 0.06,
-      "avgPlacement": 2.10,
+      "avgPlacement": 2.1,
       "sampleCount": 14,
       "tier": "C",
-      "lastUpdated": "2025-03-15T12:00:00Z"
+      "lastUpdated": "2026-12-05T21:11:27.083628Z"
     }
   ],
   "ratchets": [
@@ -165,7 +165,7 @@
     {
       "bitCode": "E",
       "bitFullName": "Elevate",
-      "pickRate": 0.20,
+      "pickRate": 0.2,
       "sampleCount": 48
     },
     {

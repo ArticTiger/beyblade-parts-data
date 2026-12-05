@@ -5,20 +5,23 @@ on:
     - cron: '0 6 * * 1'  # Every Monday 6 AM UTC
   workflow_dispatch:
   push:
+    branches: [Master]
     paths:
       - 'scripts/**'
-      - 'data/**'
 
 jobs:
   build-and-publish:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       pages: write
       id-token: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: Master
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -41,6 +44,18 @@ jobs:
       - name: Validate schema
         run: |
           python scripts/validate_schema.py
+
+      - name: Commit and push updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add parts/ manifest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-update parts data $(date +'%Y.%m.%d')"
+            git push origin Master
+          else
+            echo "No changes to commit"
+          fi
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

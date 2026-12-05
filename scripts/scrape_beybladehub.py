@@ -22,6 +22,11 @@ def fetch_page(url: str) -> BeautifulSoup:
 
 def parse_weight(weight_str: str) -> tuple:
     weight_str = weight_str.replace('g', '').strip()
+    if '-' in weight_str:
+        parts = weight_str.split('-')
+        return float(parts[1]), weight_str
+    return float(weight_str), None
+
 def scrape_blades() -> List[Dict[str, Any]]:
     print("Scraping blades...")
     soup = fetch_page(f"{BASE_URL}/blades")
@@ -92,6 +97,80 @@ def scrape_ratchets() -> List[Dict[str, Any]]:
     if not table:
         print("No table found for ratchets")
         return ratchets
+def scrape_bits() -> List[Dict[str, Any]]:
+    print("Scraping bits...")
+    soup = fetch_page(f"{BASE_URL}/bits")
+    
+    bits = []
+    table = soup.find('table')
+    if not table:
+        print("No table found for bits")
+        return bits
+    
+    rows = table.find('tbody').find_all('tr')
+    for row in rows:
+        cols = row.find_all('td')
+        if len(cols) < 8:
+            continue
+        
+        code = cols[0].get_text(strip=True)
+        name = cols[1].get_text(strip=True)
+        type_str = cols[2].get_text(strip=True).upper()
+        tip_shape = cols[3].get_text(strip=True).upper()
+        gear_text = cols[4].get_text(strip=True).replace('GEAR ', '').replace('t', '')
+        shaft_text = cols[5].get_text(strip=True).replace('SHAFT ', '')
+        height = cols[6].get_text(strip=True).replace('Height ', '')
+        weight_class = cols[7].get_text(strip=True).replace('Weight ', '')
+        included_text = cols[8].get_text(strip=True) if len(cols) > 8 else ''
+        
+        gear_teeth = int(gear_text) if gear_text.isdigit() else None
+        shaft_width = int(shaft_text) if shaft_text.isdigit() else None
+        is_fused = 'Fused' in row.get_text() or '融合' in row.get_text()
+        switchable = '↔' in height or '↔' in row.get_text()
+        
+        bits.append({
+            "id": code.lower(),
+            "code": code,
+            "name": name,
+            "type": type_str,
+            "tipShape": tip_shape,
+            "gearTeeth": gear_teeth,
+            "shaftWidth": shaft_width,
+            "height": height,
+            "weightClass": weight_class,
+            "xDashBehavior": "",
+            "includedProducts": parse_code_included(included_text),
+            "isFused": is_fused,
+            "switchableHeight": switchable
+        })
+    
+    print(f"Scraped {len(bits)} bits")
+    return bits
+
+def generate_hash(filepath: str) -> str:
+    with open(filepath, 'rb') as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+def main():
+    import os
+    os.makedirs('parts', exist_ok=True)
+    os.makedirs('parts/meta', exist_ok=True)
+    
+    blades = scrape_blades()
+    ratchets = scrape_ratchets()
+    bits = scrape_bits()
+    
+    with open('parts/blades-v2.json', 'w') as f:
+        json.dump(blades, f, indent=2)
+    with open('parts/ratchets-v2.json', 'w') as f:
+        json.dump(ratchets, f, indent=2)
+    with open('parts/bits-v2.json', 'w') as f:
+        json.dump(bits, f, indent=2)
+    
+    print("Done! Files written to parts/")
+
+if __name__ == "__main__":
+    main()
     
     rows = table.find('tbody').find_all('tr')
     for row in rows:
@@ -126,85 +205,6 @@ def scrape_ratchets() -> List[Dict[str, Any]]:
     
     print(f"Scraped {len(ratchets)} ratchets")
     return ratchets
-
-def scrape_bits() -> List[Dict[str, Any]]:
-    print("Scraping bits...")
-    soup = fetch_page(f"{BASE_URL}/bits")
-    
-    bits = []
-    table = soup.find('table')
-    if not table:
-        print("No table found for bits")
-        return bits
-    
-    rows = table.find('tbody').find_all('tr')
-    for row in rows:
-        cols = row.find_all('td')
-        if len(cols) < 8:
-            continue
-        
-        code = cols[0].get_text(strip=True)
-        name = cols[1].get_text(strip=True)
-        type_str = cols[2].get_text(strip=True).upper()
-        tip_shape = cols[3].get_text(strip=True).upper()
-def generate_hash(filepath: str) -> str:
-    with open(filepath, 'rb') as f:
-        return hashlib.sha256(f.read()).hexdigest()
-
-def main():
-    import os
-    os.makedirs('parts', exist_ok=True)
-    os.makedirs('parts/meta', exist_ok=True)
-    
-    blades = scrape_blades()
-    ratchets = scrape_ratchets()
-    bits = scrape_bits()
-    
-    with open('parts/blades-v2.json', 'w') as f:
-        json.dump(blades, f, indent=2)
-    with open('parts/ratchets-v2.json', 'w') as f:
-        json.dump(ratchets, f, indent=2)
-    with open('parts/bits-v2.json', 'w') as f:
-        json.dump(bits, f, indent=2)
-    
-    print("Done! Files written to parts/")
-
-if __name__ == "__main__":
-    main()
-        gear_text = cols[4].get_text(strip=True).replace('GEAR ', '').replace('t', '')
-        shaft_text = cols[5].get_text(strip=True).replace('SHAFT ', '')
-        height = cols[6].get_text(strip=True).replace('Height ', '')
-        weight_class = cols[7].get_text(strip=True).replace('Weight ', '')
-        included_text = cols[8].get_text(strip=True) if len(cols) > 8 else ''
-        
-        gear_teeth = int(gear_text) if gear_text.isdigit() else None
-        shaft_width = int(shaft_text) if shaft_text.isdigit() else None
-        is_fused = 'Fused' in row.get_text() or '融合' in row.get_text()
-        switchable = '↔' in height or '↔' in row.get_text()
-        
-        bits.append({
-            "id": code.lower(),
-            "code": code,
-            "name": name,
-            "type": type_str,
-            "tipShape": tip_shape,
-            "gearTeeth": gear_teeth,
-            "shaftWidth": shaft_width,
-            "height": height,
-            "weightClass": weight_class,
-            "xDashBehavior": "",
-            "includedProducts": parse_code_included(included_text),
-            "isFused": is_fused,
-            "switchableHeight": switchable
-        })
-    
-    print(f"Scraped {len(bits)} bits")
-    return bits
-    if '-' in weight_str:
-        parts = weight_str.split('-')
-        return float(parts[1]), weight_str
-    return float(weight_str), None
-
 def parse_code_included(text: str) -> List[str]:
     codes = re.findall(r'(BX|UX|CX|BXG|UXG|CXG|M)-\d+[A-Z0-9-]*', text)
     return list(set(codes))

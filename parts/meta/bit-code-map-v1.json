@@ -1,0 +1,222 @@
+[
+  {
+    "code": "F",
+    "fullName": "Flat",
+    "type": "ATTACK"
+  },
+  {
+    "code": "LF",
+    "fullName": "Low Flat",
+    "type": "ATTACK"
+  },
+  {
+    "code": "RF",
+    "fullName": "Rush Flat",
+    "type": "ATTACK"
+  },
+  {
+    "code": "A",
+    "fullName": "Accel",
+    "type": "ATTACK"
+  },
+  {
+    "code": "C",
+    "fullName": "Cyclone",
+    "type": "ATTACK"
+  },
+  {
+    "code": "V",
+    "fullName": "Vortex",
+    "type": "ATTACK"
+  },
+  {
+    "code": "FF",
+    "fullName": "Free Flat",
+    "type": "ATTACK"
+  },
+  {
+    "code": "GF",
+    "fullName": "Glide Flat",
+    "type": "ATTACK"
+  },
+  {
+    "code": "GR",
+    "fullName": "Glide Rush",
+    "type": "ATTACK"
+  },
+  {
+    "code": "T",
+    "fullName": "Taper",
+    "type": "ATTACK"
+  },
+  {
+    "code": "HT",
+    "fullName": "High Taper",
+    "type": "ATTACK"
+  },
+  {
+    "code": "TP",
+    "fullName": "Taper Point",
+    "type": "BALANCE"
+  },
+  {
+    "code": "P",
+    "fullName": "Point",
+    "type": "BALANCE"
+  },
+  {
+    "code": "GP",
+    "fullName": "Glide Point",
+    "type": "BALANCE"
+  },
+  {
+    "code": "E",
+    "fullName": "Elevate",
+    "type": "BALANCE"
+  },
+  {
+    "code": "U",
+    "fullName": "Unite",
+    "type": "BALANCE"
+  },
+  {
+    "code": "Z",
+    "fullName": "Zap",
+    "type": "BALANCE"
+  },
+  {
+    "code": "B",
+    "fullName": "Ball",
+    "type": "STAMINA"
+  },
+  {
+    "code": "FB",
+    "fullName": "Free Ball",
+    "type": "STAMINA"
+  },
+  {
+    "code": "DB",
+    "fullName": "Disk Ball",
+    "type": "STAMINA"
+  },
+  {
+    "code": "G",
+    "fullName": "Glide",
+    "type": "STAMINA"
+  },
+  {
+    "code": "GB",
+    "fullName": "Glide Ball",
+    "type": "STAMINA"
+  },
+  {
+    "code": "Y",
+    "fullName": "Yielding",
+    "type": "STAMINA"
+  },
+  {
+    "code": "WB",
+    "fullName": "Wall Ball",
+    "type": "STAMINA"
+  },
+  {
+    "code": "D",
+    "fullName": "Dot",
+    "type": "DEFENSE"
+  },
+  {
+    "code": "DS",
+    "fullName": "Disk Spike",
+    "type": "DEFENSE"
+  },
+  {
+    "code": "BS",
+    "fullName": "Bound Spike",
+    "type": "DEFENSE"
+  },
+  {
+    "code": "W",
+    "fullName": "Wedge",
+    "type": "DEFENSE"
+  },
+  {
+    "code": "WW",
+    "fullName": "Wall Wedge",
+    "type": "DEFENSE"
+  },
+  {
+    "code": "GN",
+    "fullName": "Gear Needle",
+    "type": "DEFENSE"
+  },
+  {
+    "code": "UN",
+    "fullName": "Under Needle",
+    "type": "DEFENSE"
+  },
+  {
+    "code": "K",
+    "fullName": "Knight",
+    "type": "DEFENSE"
+  },
+  {
+    "code": "L",
+    "fullName": "Level",
+    "type": "DEFENSE"
+  },
+  {
+    "code": "LO",
+    "fullName": "Low Orb",
+    "type": "DEFENSE"
+  },
+  {
+    "code": "O",
+    "fullName": "Orb",
+    "type": "DEFENSE"
+  },
+  {
+    "code": "R",
+    "fullName": "Rush",
+    "type": "ATTACK"
+  },
+  {
+    "code": "LR",
+    "fullName": "Low Rush",
+    "type": "ATTACK"
+  },
+  {
+    "code": "H",
+    "fullName": "High Needle",
+    "type": "STAMINA"
+  },
+  {
+    "code": "Nr",
+    "fullName": "Needle Rush",
+    "type": "ATTACK"
+  },
+  {
+    "code": "J",
+    "fullName": "Unknown",
+    "type": "UNKNOWN"
+  },
+  {
+    "code": "RA",
+    "fullName": "Unknown",
+    "type": "UNKNOWN"
+  },
+  {
+    "code": "QU",
+    "fullName": "Quake",
+    "type": "ATTACK"
+  },
+  {
+    "code": "M",
+    "fullName": "Metal",
+    "type": "STAMINA"
+  },
+  {
+    "code": "Tr",
+    "fullName": "Turbo",
+    "type": "ATTACK"
+  }
+]

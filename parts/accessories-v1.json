@@ -1,0 +1,138 @@
+[
+  {
+    "id": "bx-07-winder",
+    "name": "BX-07 Winder",
+    "type": "WINDER",
+    "code": "BX-07",
+    "description": "Standard winder launcher for right-spin Beyblades",
+    "series": "BX"
+  },
+  {
+    "id": "bx-15-string",
+    "name": "BX-15 String Launcher",
+    "type": "LAUNCHER",
+    "code": "BX-15",
+    "description": "String launcher for right-spin Beyblades",
+    "series": "BX"
+  },
+  {
+    "id": "bx-17-red",
+    "name": "BX-17 Red Winder",
+    "type": "WINDER",
+    "code": "BX-17",
+    "description": "Red winder launcher for right-spin Beyblades",
+    "series": "BX"
+  },
+  {
+    "id": "bx-17-blue",
+    "name": "BX-17 Blue Winder",
+    "type": "WINDER",
+    "code": "BX-17",
+    "description": "Blue winder launcher for right-spin Beyblades",
+    "series": "BX"
+  },
+  {
+    "id": "bx-23-winder",
+    "name": "BX-23 Winder",
+    "type": "WINDER",
+    "code": "BX-23",
+    "description": "Updated winder launcher for right-spin Beyblades",
+    "series": "BX"
+  },
+  {
+    "id": "bx-28-white-string",
+    "name": "BX-28 White String Launcher",
+    "type": "LAUNCHER",
+    "code": "BX-28",
+    "description": "White string launcher for right-spin Beyblades",
+    "series": "BX"
+  },
+  {
+    "id": "bx-34-left-string",
+    "name": "BX-34 Left String Launcher",
+    "type": "LAUNCHER",
+    "code": "BX-34",
+    "description": "Left-spin string launcher",
+    "series": "BX"
+  },
+  {
+    "id": "ux-01-winder",
+    "name": "UX-01 Winder",
+    "type": "WINDER",
+    "code": "UX-01",
+    "description": "UX series winder launcher",
+    "series": "UX"
+  },
+  {
+    "id": "ux-02-winder",
+    "name": "UX-02 Winder",
+    "type": "WINDER",
+    "code": "UX-02",
+    "description": "UX series winder launcher",
+    "series": "UX"
+  },
+  {
+    "id": "ux-04-winder",
+    "name": "UX-04 Winder",
+    "type": "WINDER",
+    "code": "UX-04",
+    "description": "UX series winder launcher with rod",
+    "series": "UX"
+  },
+  {
+    "id": "ux-08-winder",
+    "name": "UX-08 Winder",
+    "type": "WINDER",
+    "code": "UX-08",
+    "description": "UX series winder launcher",
+    "series": "UX"
+  },
+  {
+    "id": "ux-11-winder",
+    "name": "UX-11 Winder",
+    "type": "WINDER",
+    "code": "UX-11",
+    "description": "UX series winder launcher",
+    "series": "UX"
+  },
+  {
+    "id": "bey-battle-pass",
+    "name": "BeyBattle Pass (BX-09)",
+    "type": "LAUNCHER",
+    "code": "BX-09",
+    "description": "Bluetooth-enabled launcher with RPM tracking",
+    "series": "BX"
+  },
+  {
+    "id": "bx-07-grip",
+    "name": "BX-07 Launcher Grip",
+    "type": "GRIP",
+    "code": "BX-07",
+    "description": "Standard launcher grip",
+    "series": "BX"
+  },
+  {
+    "id": "bx-11-grip",
+    "name": "BX-11 Launcher Grip",
+    "type": "GRIP",
+    "code": "BX-11",
+    "description": "Updated launcher grip",
+    "series": "BX"
+  },
+  {
+    "id": "bx-29-grip",
+    "name": "BX-29 Launcher Grip",
+    "type": "GRIP",
+    "code": "BX-29",
+    "description": "Premium launcher grip",
+    "series": "BX"
+  },
+  {
+    "id": "bx-07-stadium",
+    "name": "BX-07 Stadium",
+    "type": "STADIUM",
+    "code": "BX-07",
+    "description": "Standard Beyblade X stadium",
+    "series": "BX"
+  }
+]

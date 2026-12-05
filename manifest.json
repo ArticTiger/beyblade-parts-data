@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": "2025.03.15",
+  "lastUpdated": "2025-03-15T12:00:00Z",
+  "parts": {
+    "blades": { "file": "parts/blades-v2.json", "version": 2, "count": 182 },
+    "ratchets": { "file": "parts/ratchets-v2.json", "version": 2, "count": 38 },
+    "bits": { "file": "parts/bits-v2.json", "version": 2, "count": 56 },
+    "accessories": { "file": "parts/accessories-v1.json", "version": 1, "count": 17 }
+  },
+  "meta": {
+    "competitive": { "file": "parts/meta/meta-v3.json", "version": 3 },
+    "bitCodeMap": { "file": "parts/meta/bit-code-map-v1.json", "version": 1 }
+  },
+  "minAppVersion": "1.0.0",
+  "changelog": "Initial release with complete BeybladeHub data: 182 blades, 38 ratchets, 56 bits, 17 accessories. Added competitive meta overlay from BBX-DB.",
+  "integrity": {
+    "blades-v2.json": "sha256:placeholder",
+    "ratchets-v2.json": "sha256:placeholder",
+    "bits-v2.json": "sha256:placeholder",
+    "accessories-v1.json": "sha256:placeholder",
+    "meta-v3.json": "sha256:placeholder",
+    "bit-code-map-v1.json": "sha256:placeholder"
+  }
+}

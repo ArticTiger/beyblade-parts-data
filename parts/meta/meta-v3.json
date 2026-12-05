@@ -1,0 +1,236 @@
+{
+  "blades": [
+    {
+      "bladeId": "sharkscale",
+      "pickRate": 0.72,
+      "avgPlacement": 1.99,
+      "sampleCount": 171,
+      "tier": "S",
+      "lastUpdated": "2025-03-15T12:00:00Z"
+    },
+    {
+      "bladeId": "wizardrod",
+      "pickRate": 0.68,
+      "avgPlacement": 1.95,
+      "sampleCount": 160,
+      "tier": "S",
+      "lastUpdated": "2025-03-15T12:00:00Z"
+    },
+    {
+      "bladeId": "aeropegasus",
+      "pickRate": 0.33,
+      "avgPlacement": 1.86,
+      "sampleCount": 79,
+      "tier": "A",
+      "lastUpdated": "2025-03-15T12:00:00Z"
+    },
+    {
+      "bladeId": "cobaltdragoon",
+      "pickRate": 0.18,
+      "avgPlacement": 1.90,
+      "sampleCount": 42,
+      "tier": "A",
+      "lastUpdated": "2025-03-15T12:00:00Z"
+    },
+    {
+      "bladeId": "silverwolf",
+      "pickRate": 0.15,
+      "avgPlacement": 1.97,
+      "sampleCount": 35,
+      "tier": "A",
+      "lastUpdated": "2025-03-15T12:00:00Z"
+    },
+    {
+      "bladeId": "drandagger",
+      "pickRate": 0.14,
+      "avgPlacement": 1.94,
+      "sampleCount": 32,
+      "tier": "B",
+      "lastUpdated": "2025-03-15T12:00:00Z"
+    },
+    {
+      "bladeId": "meteorgoon",
+      "pickRate": 0.12,
+      "avgPlacement": 2.00,
+      "sampleCount": 28,
+      "tier": "B",
+      "lastUpdated": "2025-03-15T12:00:00Z"
+    },
+    {
+      "bladeId": "wyvernhover",
+      "pickRate": 0.09,
+      "avgPlacement": 2.00,
+      "sampleCount": 21,
+      "tier": "B",
+      "lastUpdated": "2025-03-15T12:00:00Z"
+    },
+    {
+      "bladeId": "blast",
+      "pickRate": 0.07,
+      "avgPlacement": 2.06,
+      "sampleCount": 17,
+      "tier": "C",
+      "lastUpdated": "2025-03-15T12:00:00Z"
+    },
+    {
+      "bladeId": "bulletgriffon",
+      "pickRate": 0.07,
+      "avgPlacement": 2.06,
+      "sampleCount": 17,
+      "tier": "C",
+      "lastUpdated": "2025-03-15T12:00:00Z"
+    },
+    {
+      "bladeId": "phoenixwing",
+      "pickRate": 0.06,
+      "avgPlacement": 2.10,
+      "sampleCount": 14,
+      "tier": "C",
+      "lastUpdated": "2025-03-15T12:00:00Z"
+    }
+  ],
+  "ratchets": [
+    {
+      "ratchetCode": "1-60",
+      "pickRate": 0.78,
+      "sampleCount": 185
+    },
+    {
+      "ratchetCode": "9-60",
+      "pickRate": 0.56,
+      "sampleCount": 132
+    },
+    {
+      "ratchetCode": "3-60",
+      "pickRate": 0.34,
+      "sampleCount": 80
+    },
+    {
+      "ratchetCode": "1-50",
+      "pickRate": 0.27,
+      "sampleCount": 63
+    },
+    {
+      "ratchetCode": "1-70",
+      "pickRate": 0.24,
+      "sampleCount": 58
+    },
+    {
+      "ratchetCode": "7-60",
+      "pickRate": 0.16,
+      "sampleCount": 38
+    },
+    {
+      "ratchetCode": "5-60",
+      "pickRate": 0.09,
+      "sampleCount": 22
+    },
+    {
+      "ratchetCode": "5-50",
+      "pickRate": 0.08,
+      "sampleCount": 20
+    }
+  ],
+  "bits": [
+    {
+      "bitCode": "H",
+      "bitFullName": "High Needle",
+      "pickRate": 0.48,
+      "sampleCount": 114
+    },
+    {
+      "bitCode": "FB",
+      "bitFullName": "Free Ball",
+      "pickRate": 0.46,
+      "sampleCount": 108
+    },
+    {
+      "bitCode": "LR",
+      "bitFullName": "Low Rush",
+      "pickRate": 0.46,
+      "sampleCount": 108
+    },
+    {
+      "bitCode": "R",
+      "bitFullName": "Rush",
+      "pickRate": 0.43,
+      "sampleCount": 103
+    },
+    {
+      "bitCode": "K",
+      "bitFullName": "Knight",
+      "pickRate": 0.25,
+      "sampleCount": 59
+    },
+    {
+      "bitCode": "E",
+      "bitFullName": "Elevate",
+      "pickRate": 0.20,
+      "sampleCount": 48
+    },
+    {
+      "bitCode": "L",
+      "bitFullName": "Level",
+      "pickRate": 0.18,
+      "sampleCount": 42
+    },
+    {
+      "bitCode": "Nr",
+      "bitFullName": "Needle Rush",
+      "pickRate": 0.16,
+      "sampleCount": 37
+    },
+    {
+      "bitCode": "LO",
+      "bitFullName": "Low Orb",
+      "pickRate": 0.06,
+      "sampleCount": 15
+    }
+  ],
+  "assistBlades": [
+    {
+      "code": "H",
+      "pickRate": 0.08,
+      "sampleCount": 20
+    },
+    {
+      "code": "W",
+      "pickRate": 0.02,
+      "sampleCount": 5
+    }
+  ],
+  "lockChips": [
+    {
+      "code": "Emperor",
+      "pickRate": 0.05,
+      "sampleCount": 12
+    },
+    {
+      "code": "Pegasus",
+      "pickRate": 0.03,
+      "sampleCount": 7
+    },
+    {
+      "code": "Unicorn",
+      "pickRate": 0.01,
+      "sampleCount": 3
+    }
+  ],
+  "overBlades": [
+    {
+      "code": "F",
+      "pickRate": 0.02,
+      "sampleCount": 4
+    },
+    {
+      "code": "P",
+      "pickRate": 0.02,
+      "sampleCount": 4
+    },
+    {
+      "code": "O",
+      "pickRate": 0.01,
+      "sampleCount": 3
+    }
+  ]
+}

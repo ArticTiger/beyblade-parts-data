@@ -1,0 +1,89 @@
+﻿@[
+  { id:f,code:F,name:Flat,type:ATTACK,tipShape:FLAT,gearTeeth:12,shaftWidth:94,height:123,weightClass:2+,xDashBehavior:Standard,includedProducts:[BX-01,BX-07,BX-16,BX-17,BX-20,BX-22,BX-24,BX-37],isFused:false,switchableHeight:false}
+,
+  {id:lf,code:LF,name:Low Flat,type:ATTACK,tipShape:FLAT,gearTeeth:12,shaftWidth:94,height:118,weightClass:2+,xDashBehavior:Low,includedProducts:[BX-14,BX-21,BX-24,BX-35,UX-12],isFused:false,switchableHeight:false}
+,
+  {id:rf,code:RF,name:Rush Flat,type:ATTACK,tipShape:FLAT,gearTeeth:12,shaftWidth:94,height:123,weightClass:2+,xDashBehavior:Rush,includedProducts:[BX-23,UX-07,UX-15],isFused:false,switchableHeight:false}
+,
+  {id:a,code:A,name:Accel,type:ATTACK,tipShape:FLAT,gearTeeth:16,shaftWidth:94,height:122,weightClass:3-,xDashBehavior:Strong,includedProducts:[BX-53,BX-53-03,UX-01,UX-04],isFused:false,switchableHeight:false}
+,
+  {id:c,code:C,name:Cyclone,type:ATTACK,tipShape:FLAT,gearTeeth:12,shaftWidth:94,height:123,weightClass:2=,xDashBehavior:Standard,includedProducts:[BX-34,UX-12,UX-18],isFused:false,switchableHeight:false}
+,
+  {id:v,code:V,name:Vortex,type:ATTACK,tipShape:FLAT,gearTeeth:12,shaftWidth:95,height:123,weightClass:2+,xDashBehavior:Standard,includedProducts:[CX-01,CX-04],isFused:false,switchableHeight:false}
+,
+  {id:ff,code:FF,name:Free Flat,type:ATTACK,tipShape:FLAT,gearTeeth:null,shaftWidth:null,height:-,weightClass:-,xDashBehavior:Free,includedProducts:[BX-49],isFused:false,switchableHeight:false}
+,
+  {id:gf,code:GF,name:Glide Flat,type:ATTACK,tipShape:FLAT,gearTeeth:null,shaftWidth:null,height:123,weightClass:2+,xDashBehavior:Glide,includedProducts:[BX-23,UX-07,UX-15],isFused:false,switchableHeight:false}
+,
+  {id:gr,code:GR,name:Glide Rush,type:ATTACK,tipShape:FLAT,gearTeeth:null,shaftWidth:null,height:123,weightClass:2+,xDashBehavior:Rush,includedProducts:[UX-12,UX-18],isFused:false,switchableHeight:false}
+,
+  {id:t,code:T,name:Taper,type:ATTACK,tipShape:FLAT,gearTeeth:12,shaftWidth:94,height:112\u2194127,weightClass:2+,xDashBehavior:Taper,includedProducts:[BX-15,BX-26,BX-39,UX-05],isFused:false,switchableHeight:true}
+,
+  {id:ht,code:HT,name:High Taper,type:ATTACK,tipShape:FLAT,gearTeeth:12,shaftWidth:94,height:112\u2194127,weightClass:2+,xDashBehavior:High Taper,includedProducts:[UX-06,UX-18],isFused:false,switchableHeight:true}
+,
+  {id:tp,code:TP,name:Taper Point,type:BALANCE,tipShape:ROUND,gearTeeth:12,shaftWidth:94,height:115\u2194130,weightClass:2+,xDashBehavior:Hybrid,includedProducts:[BX-38,UX-18],isFused:false,switchableHeight:true}
+,
+  {id:p,code:P,name:Point,type:BALANCE,tipShape:ROUND,gearTeeth:12,shaftWidth:94,height:115\u2194130,weightClass:2+,xDashBehavior:Balance,includedProducts:[BX-15,BX-38,UX-05,UX-17],isFused:false,switchableHeight:true}
+,
+  {id:gp,code:GP,name:Glide Point,type:BALANCE,tipShape:ROUND,gearTeeth:null,shaftWidth:null,height:124,weightClass:2+,xDashBehavior:Glide,includedProducts:[BX-26,BX-39,UX-05],isFused:false,switchableHeight:false}
+,
+  {id:e,code:E,name:Elevate,type:BALANCE,tipShape:FLAT,gearTeeth:12,shaftWidth:76,height:118,weightClass:3+,xDashBehavior:Elevate,includedProducts:[BX-36,BX-48,UX-12],isFused:false,switchableHeight:false}
+,
+  {id:u,code:U,name:Unite,type:BALANCE,tipShape:ROUND,gearTeeth:12,shaftWidth:94,height:123,weightClass:2+,xDashBehavior:Unite,includedProducts:[BX-33,CX-06],isFused:false,switchableHeight:false}
+,
+  {id:z,code:Z,name:Zap,type:BALANCE,tipShape:ROUND,gearTeeth:16,shaftWidth:94,height:115,weightClass:3-,xDashBehavior:Zap,includedProducts:[UX-14],isFused:false,switchableHeight:false}
+,
+  {id:b,code:B,name:Ball,type:STAMINA,tipShape:ROUND,gearTeeth:12,shaftWidth:78,height:124,weightClass:2=,xDashBehavior:Stamina,includedProducts:[BX-53,BX-53-02,BX-03,BX-05,BX-08,BX-14,BX-17,BX-35,UX-10,UX-16],isFused:false,switchableHeight:false}
+,
+  {id:fb,code:FB,name:Free Ball,type:STAMINA,tipShape:ROUND,gearTeeth:12,shaftWidth:76,height:123,weightClass:2=,xDashBehavior:Free,includedProducts:[UX-08,CX-11],isFused:false,switchableHeight:false}
+,
+  {id:db,code:DB,name:Disk Ball,type:STAMINA,tipShape:ROUND,gearTeeth:12,shaftWidth:77,height:146,weightClass:3+,xDashBehavior:Disk,includedProducts:[UX-03,UX-04,CX-06,CX-10],isFused:false,switchableHeight:false}
+,
+  {id:g,code:G,name:Glide,type:STAMINA,tipShape:ROUND,gearTeeth:16,shaftWidth:76,height:124,weightClass:3-,xDashBehavior:Glide,includedProducts:[UX-07,UX-18],isFused:false,switchableHeight:false}
+,
+  {id:gb,code:GB,name:Glide Ball,type:STAMINA,tipShape:ROUND,gearTeeth:null,shaftWidth:null,height:123,weightClass:2=,xDashBehavior:Glide,includedProducts:[BX-24,BX-36,BX-48,UX-12],isFused:false,switchableHeight:false}
+,
+  {id:y,code:Y,name:Yielding,type:STAMINA,tipShape:ROUND,gearTeeth:20,shaftWidth:78,height:150,weightClass:4+,xDashBehavior:Yielding,includedProducts:[CX-15],isFused:false,switchableHeight:false}
+,
+  {id:wb,code:WB,name:Wall Ball,type:STAMINA,tipShape:ROUND,gearTeeth:16,shaftWidth:76,height:130,weightClass:2+,xDashBehavior:Wall,includedProducts:[CX-08],isFused:false,switchableHeight:false}
+,
+  {id:d,code:D,name:Dot,type:DEFENSE,tipShape:SHARP,gearTeeth:12,shaftWidth:76,height:123,weightClass:2=,xDashBehavior:Defense,includedProducts:[BX-35,BX-39,CX-05],isFused:false,switchableHeight:false}
+,
+  {id:ds,code:DS,name:Disk Spike,type:DEFENSE,tipShape:SHARP,gearTeeth:null,shaftWidth:null,height:-,weightClass:-,xDashBehavior:Disk,includedProducts:[],isFused:false,switchableHeight:false}
+,
+  {id:bs,code:BS,name:Bound Spike,type:DEFENSE,tipShape:SHARP,gearTeeth:12,shaftWidth:76,height:123\u2194136,weightClass:2=,xDashBehavior:Bound,includedProducts:[BX-44,UX-10],isFused:false,switchableHeight:true}
+,
+  {id:w,code:W,name:Wedge,type:DEFENSE,tipShape:SHARP,gearTeeth:10,shaftWidth:78,height:127,weightClass:2=,xDashBehavior:Wedge,includedProducts:[UX-18,CX-03,CX-04],isFused:false,switchableHeight:false}
+,
+  {id:ww,code:WW,name:Wall Wedge,type:DEFENSE,tipShape:SHARP,gearTeeth:16,shaftWidth:78,height:132,weightClass:2+,xDashBehavior:Wall,includedProducts:[UX-22,CX-12],isFused:false,switchableHeight:false}
+,
+  {id:gn,code:GN,name:Gear Needle,type:DEFENSE,tipShape:SHARP,gearTeeth:null,shaftWidth:null,height:120,weightClass:2=,xDashBehavior:Gear,includedProducts:[BX-27,UX-06],isFused:false,switchableHeight:false}
+,
+  {id:un,code:UN,name:Under Needle,type:DEFENSE,tipShape:SHARP,gearTeeth:12,shaftWidth:77,height:102,weightClass:2=,xDashBehavior:Under,includedProducts:[UX-13,CX-14],isFused:false,switchableHeight:false}
+,
+  {id:k,code:K,name:Knight,type:DEFENSE,tipShape:SHARP,gearTeeth:12,shaftWidth:76,height:123,weightClass:2=,xDashBehavior:Knight,includedProducts:[BX-23,UX-05],isFused:false,switchableHeight:false}
+,
+  {id:l,code:L,name:Level,type:DEFENSE,tipShape:SHARP,gearTeeth:12,shaftWidth:76,height:123,weightClass:2+,xDashBehavior:Level,includedProducts:[BX-38,UX-18],isFused:false,switchableHeight:false}
+,
+  {id:lo,code:LO,name:Low Orb,type:DEFENSE,tipShape:ROUND,gearTeeth:12,shaftWidth:76,height:123,weightClass:2+,xDashBehavior:Low Orb,includedProducts:[UX-14],isFused:false,switchableHeight:false}
+,
+  {id:o,code:O,name:Orb,type:DEFENSE,tipShape:ROUND,gearTeeth:12,shaftWidth:76,height:123,weightClass:2=,xDashBehavior:Orb,includedProducts:[BX-47,UX-12],isFused:false,switchableHeight:false}
+,
+  {id:r,code:R,name:Rush,type:ATTACK,tipShape:FLAT,gearTeeth:12,shaftWidth:94,height:123,weightClass:2+,xDashBehavior:Rush,includedProducts:[BX-23,UX-07,UX-15],isFused:false,switchableHeight:false}
+,
+  {id:lr,code:LR,name:Low Rush,type:ATTACK,tipShape:FLAT,gearTeeth:12,shaftWidth:94,height:118,weightClass:2+,xDashBehavior:Low Rush,includedProducts:[UX-12,UX-18],isFused:false,switchableHeight:false}
+,
+  {id:h,code:H,name:High Needle,type:STAMINA,tipShape:SHARP,gearTeeth:12,shaftWidth:76,height:123,weightClass:2+,xDashBehavior:High Needle,includedProducts:[UX-04,UX-12],isFused:false,switchableHeight:false}
+,
+  {id:nr,code:Nr,name:Needle Rush,type:ATTACK,tipShape:SHARP,gearTeeth:12,shaftWidth:76,height:123,weightClass:2+,xDashBehavior:Needle Rush,includedProducts:[UX-18],isFused:false,switchableHeight:false}
+,
+  {id:j,code:J,name:Unknown,type:UNKNOWN,tipShape:UNKNOWN,gearTeeth:null,shaftWidth:null,height:-,weightClass:-,xDashBehavior:Unknown,includedProducts:[],isFused:false,switchableHeight:false}
+,
+  {id:ra,code:RA,name:Unknown,type:UNKNOWN,tipShape:UNKNOWN,gearTeeth:null,shaftWidth:null,height:-,weightClass:-,xDashBehavior:Unknown,includedProducts:[],isFused:false,switchableHeight:false}
+,
+  {id:qu,code:QU,name:Quake,type:ATTACK,tipShape:MULTI_MODE,gearTeeth:null,shaftWidth:null,height:-,weightClass:-,xDashBehavior:Quake,includedProducts:[],isFused:false,switchableHeight:false}
+,
+  {id:m,code:M,name:Metal,type:STAMINA,tipShape:SHARP,gearTeeth:null,shaftWidth:null,height:-,weightClass:-,xDashBehavior:Metal,includedProducts:[],isFused:false,switchableHeight:false}
+,
+  {id:tr,code:Tr,name:Turbo,type:ATTACK,tipShape:MULTI_MODE,gearTeeth:16,shaftWidth:null,height:90\u219465,weightClass:13-,xDashBehavior:Turbo,includedProducts:[CX-07],isFused:true,switchableHeight:true}
+]

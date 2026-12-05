@@ -1,0 +1,125 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Beyblade X Parts Data Schema v1",
+  "type": "object",
+  "definitions": {
+    "blade": {
+      "type": "object",
+      "required": ["id", "name", "abbreviation", "type", "weight", "code", "spinDirection", "contactPoints", "series", "releaseDate", "isLeftSpin", "isFused", "communityMeasured", "source"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string", "minLength": 1 },
+        "abbreviation": { "type": "string", "minLength": 1, "maxLength": 10 },
+        "type": { "type": "string", "enum": ["ATTACK", "DEFENSE", "STAMINA", "BALANCE"] },
+        "weight": { "type": "number", "minimum": 0 },
+        "weightRange": { "type": ["string", "null"] },
+        "code": { "type": "string", "pattern": "^(BX|UX|CX|BXG|UXG|CXG|M)-\\d+(-[A-Z0-9]+)?$" },
+        "spinDirection": { "type": "string", "enum": ["RIGHT", "LEFT"] },
+        "contactPoints": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "series": { "type": "string", "enum": ["BX", "UX", "CX", "COLLABORATION", "REISSUE"] },
+        "releaseDate": { "type": "string", "format": "date" },
+        "isLeftSpin": { "type": "boolean" },
+        "isFused": { "type": "boolean" },
+        "communityMeasured": { "type": "boolean" },
+        "sampleCount": { "type": ["integer", "null"], "minimum": 0 },
+        "source": { "type": "string", "enum": ["beybladehub.app", "beybxdb.com", "manual"] }
+      }
+    },
+    "ratchet": {
+      "type": "object",
+      "required": ["id", "code", "type", "height", "contactPoints", "weightClass", "includedProducts"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "code": { "type": "string", "pattern": "^\\d+-\\d+$|^M-\\d+$" },
+        "type": { "type": "string", "enum": ["ATTACK", "DEFENSE", "STAMINA", "BALANCE"] },
+        "height": { "type": "integer", "minimum": 0 },
+        "contactPoints": { "type": "integer", "minimum": 0 },
+        "weightClass": { "type": "string" },
+        "includedProducts": { "type": "array", "items": { "type": "string" } },
+        "isSimple": { "type": "boolean" },
+        "isMetal": { "type": "boolean" }
+      }
+    },
+    "bit": {
+      "type": "object",
+      "required": ["id", "code", "name", "type", "tipShape", "gearTeeth", "shaftWidth", "height", "weightClass", "xDashBehavior", "includedProducts"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "code": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "name": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "enum": ["ATTACK", "DEFENSE", "STAMINA", "BALANCE"] },
+        "tipShape": { "type": "string", "enum": ["FLAT", "ROUND", "SHARP", "MULTI_MODE"] },
+        "gearTeeth": { "type": ["integer", "null"], "minimum": 0 },
+        "shaftWidth": { "type": ["integer", "null"], "minimum": 0 },
+        "height": { "type": "string" },
+        "weightClass": { "type": "string" },
+        "xDashBehavior": { "type": "string" },
+        "includedProducts": { "type": "array", "items": { "type": "string" } },
+        "isFused": { "type": "boolean" },
+        "switchableHeight": { "type": "boolean" }
+      }
+    },
+    "accessory": {
+      "type": "object",
+      "required": ["id", "name", "type", "code", "description"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["LAUNCHER", "GRIP", "STADIUM", "STORAGE", "WINDER", "OTHER"] },
+        "code": { "type": "string" },
+        "description": { "type": "string" },
+        "series": { "type": "string" }
+      }
+    },
+    "metaBlade": {
+      "type": "object",
+      "required": ["bladeId", "pickRate", "avgPlacement", "sampleCount", "tier", "lastUpdated"],
+      "properties": {
+        "bladeId": { "type": "string" },
+        "pickRate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "avgPlacement": { "type": "number", "minimum": 1 },
+        "sampleCount": { "type": "integer", "minimum": 0 },
+        "tier": { "type": "string", "enum": ["S", "A", "B", "C", "D", "UNRANKED"] },
+        "lastUpdated": { "type": "string", "format": "date-time" }
+      }
+    },
+    "metaRatchet": {
+      "type": "object",
+      "required": ["ratchetCode", "pickRate", "sampleCount"],
+      "properties": {
+        "ratchetCode": { "type": "string" },
+        "pickRate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "sampleCount": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "metaBit": {
+      "type": "object",
+      "required": ["bitCode", "bitFullName", "pickRate", "sampleCount"],
+      "properties": {
+        "bitCode": { "type": "string" },
+        "bitFullName": { "type": "string" },
+        "pickRate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "sampleCount": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "bitCodeMap": {
+      "type": "object",
+      "required": ["code", "fullName", "type"],
+      "properties": {
+        "code": { "type": "string" },
+        "fullName": { "type": "string" },
+        "type": { "type": "string", "enum": ["ATTACK", "DEFENSE", "STAMINA", "BALANCE", "UNKNOWN"] }
+      }
+    }
+  },
+  "oneOf": [
+    { "type": "array", "items": { "$ref": "#/definitions/blade" } },
+    { "type": "array", "items": { "$ref": "#/definitions/ratchet" } },
+    { "type": "array", "items": { "$ref": "#/definitions/bit" } },
+    { "type": "array", "items": { "$ref": "#/definitions/accessory" } },
+    { "type": "array", "items": { "$ref": "#/definitions/metaBlade" } },
+    { "type": "array", "items": { "$ref": "#/definitions/metaRatchet" } },
+    { "type": "array", "items": { "$ref": "#/definitions/metaBit" } },
+    { "type": "array", "items": { "$ref": "#/definitions/bitCodeMap" } }
+  ]
+}

@@ -1,210 +1,282 @@
 #!/usr/bin/env python3
 """
 BeybladeHub Parts Scraper
-Scrapes blades, ratchets, and bits from beybladehub.app
-Outputs JSON files for the parts database.
+Scrapes blades, ratchets and bits from beybladehub.app and writes
+parts/blades-v2.json, parts/ratchets-v2.json and parts/bits-v2.json.
+
+BeybladeHub renders each part as a card (not a <table> row):
+    <div id="blade-...">, <div id="ratchet-...">, <div id="bit-...">
+The visible part of a card shows the name and type badge. A hidden
+<div class="hidden"> holds the details as label/value span pairs:
+    <span class="inline-flex"><span class="text-gray-500">Weight</span><span>34.8g</span></span>
 """
 
-import requests
-from bs4 import BeautifulSoup
-import json
-import re
-from typing import List, Dict, Any
 import hashlib
+import json
+import os
+import re
+from typing import Any, Callable, Dict, List, Optional
+
+import requests
+from bs4 import BeautifulSoup, Tag
 
 BASE_URL = "https://beybladehub.app/en/parts"
+HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+OUTPUT_DIR = "parts"
+TYPE_KEYWORDS = ("ATTACK", "DEFENSE", "STAMINA", "BALANCE")
+PART_CODE_RE = re.compile(r"(BXG|UXG|CXG|BX|UX|CX|M)-\d+[A-Z0-9-]*")
+
 
 def fetch_page(url: str) -> BeautifulSoup:
-    headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'}
-    response = requests.get(url, headers=headers, timeout=30)
+    """Download a parts listing page and parse it."""
+    response = requests.get(url, headers=HEADERS, timeout=30)
     response.raise_for_status()
-    return BeautifulSoup(response.text, 'html.parser')
+    return BeautifulSoup(response.text, "html.parser")
 
-def parse_weight(weight_str: str) -> tuple:
-    weight_str = weight_str.replace('g', '').strip()
-    if '-' in weight_str:
-        parts = weight_str.split('-')
-        return float(parts[1]), weight_str
-    return float(weight_str), None
 
-def scrape_blades() -> List[Dict[str, Any]]:
-    print("Scraping blades...")
-    soup = fetch_page(f"{BASE_URL}/blades")
-    
-    blades = []
-    table = soup.find('table')
-    if not table:
-        print("No table found for blades")
-        return blades
-    
-    rows = table.find('tbody').find_all('tr')
-    for row in rows:
-        cols = row.find_all('td')
-        if len(cols) < 7:
+def normalize_type(text: str) -> str:
+    """Map a badge label such as 'Attack' to ATTACK / DEFENSE / STAMINA / BALANCE."""
+    upper = text.upper()
+    for keyword in TYPE_KEYWORDS:
+        if keyword in upper:
+            return keyword
+    return "UNKNOWN"
+
+
+def card_type(card: Tag) -> str:
+    """Read the type from the visible badge (ignores text inside the hidden details)."""
+    hidden = card.find("div", class_="hidden")
+    for span in card.find_all("span"):
+        if hidden is not None and any(parent is hidden for parent in span.parents):
             continue
-        
-        name_cell = cols[0]
-        name = name_cell.get_text(strip=True)
-        
-        abbr = name_cell.get('data-abbr', '')
-        if not abbr:
-            abbr = ''.join([c for c in name if c.isupper()])[:6]
-        
-        type_str = cols[1].get_text(strip=True).upper()
-        weight_str = cols[2].get_text(strip=True)
-        code = cols[3].get_text(strip=True)
-        spin = cols[4].get_text(strip=True)
-        contact_pts = int(cols[5].get_text(strip=True))
-        series = cols[6].get_text(strip=True).upper()
-        
-        weight, weight_range = parse_weight(weight_str)
-        spin_direction = "RIGHT" if 'R' in spin else "LEFT"
-        
-        community_measured = '實測' in row.get_text() or 'measured' in row.get_text().lower()
-        sample_match = re.search(r'(\d+)\s*筆', row.get_text())
-        sample_count = int(sample_match.group(1)) if sample_match else None
-        
-        blade_id = name.lower().replace(' ', '').replace('.', '').replace('-', '')
-        
-        blades.append({
-            "id": blade_id,
-            "name": name,
-            "abbreviation": abbr,
-            "type": type_str,
-            "weight": weight,
-            "weightRange": weight_range,
-            "code": code,
-            "spinDirection": spin_direction,
-            "contactPoints": contact_pts,
-            "series": series,
-            "releaseDate": "2024-01-01",
-            "isLeftSpin": spin_direction == "LEFT",
-            "isFused": False,
-            "communityMeasured": community_measured,
-            "sampleCount": sample_count,
-            "source": "beybladehub.app"
-        })
-    
-    print(f"Scraped {len(blades)} blades")
-    return blades
+        text = span.get_text(strip=True)
+        if len(text) <= 12 and normalize_type(text) != "UNKNOWN":
+            return normalize_type(text)
+    return "UNKNOWN"
 
-def scrape_ratchets() -> List[Dict[str, Any]]:
-    print("Scraping ratchets...")
-    soup = fetch_page(f"{BASE_URL}/ratchets")
-    
-    ratchets = []
-    table = soup.find('table')
-    if not table:
-        print("No table found for ratchets")
-        return ratchets
-def scrape_bits() -> List[Dict[str, Any]]:
-    print("Scraping bits...")
-    soup = fetch_page(f"{BASE_URL}/bits")
-    
-    bits = []
-    table = soup.find('table')
-    if not table:
-        print("No table found for bits")
-        return bits
-    
-    rows = table.find('tbody').find_all('tr')
-    for row in rows:
-        cols = row.find_all('td')
-        if len(cols) < 8:
+
+def card_name(card: Tag) -> str:
+    """Visible name/code of a card (the bold title line)."""
+    title = card.select_one("div.text-sm.font-bold.text-white")
+    return title.get_text(strip=True) if title else ""
+
+
+def visible_code(card: Tag) -> str:
+    """Product code from the visible badges (e.g. 'CX-20'), used when no 'Code' detail exists."""
+    hidden = card.find("div", class_="hidden")
+    for span in card.find_all("span"):
+        if hidden is not None and any(parent is hidden for parent in span.parents):
             continue
-        
-        code = cols[0].get_text(strip=True)
-        name = cols[1].get_text(strip=True)
-        type_str = cols[2].get_text(strip=True).upper()
-        tip_shape = cols[3].get_text(strip=True).upper()
-        gear_text = cols[4].get_text(strip=True).replace('GEAR ', '').replace('t', '')
-        shaft_text = cols[5].get_text(strip=True).replace('SHAFT ', '')
-        height = cols[6].get_text(strip=True).replace('Height ', '')
-        weight_class = cols[7].get_text(strip=True).replace('Weight ', '')
-        included_text = cols[8].get_text(strip=True) if len(cols) > 8 else ''
-        
-        gear_teeth = int(gear_text) if gear_text.isdigit() else None
-        shaft_width = int(shaft_text) if shaft_text.isdigit() else None
-        is_fused = 'Fused' in row.get_text() or '融合' in row.get_text()
-        switchable = '↔' in height or '↔' in row.get_text()
-        
-        bits.append({
-            "id": code.lower(),
-            "code": code,
-            "name": name,
-            "type": type_str,
-            "tipShape": tip_shape,
-            "gearTeeth": gear_teeth,
-            "shaftWidth": shaft_width,
-            "height": height,
-            "weightClass": weight_class,
-            "xDashBehavior": "",
-            "includedProducts": parse_code_included(included_text),
-            "isFused": is_fused,
-            "switchableHeight": switchable
-        })
-    
-    print(f"Scraped {len(bits)} bits")
-    return bits
+        match = PART_CODE_RE.fullmatch(span.get_text(strip=True))
+        if match:
+            return span.get_text(strip=True)
+    return ""
+
+
+def card_details(card: Tag) -> Dict[str, str]:
+    """Return {label: value} for every label/value span pair in the hidden details."""
+    hidden = card.find("div", class_="hidden")
+    details: Dict[str, str] = {}
+    if hidden is None:
+        return details
+    for label_el in hidden.find_all("span", class_="text-gray-500"):
+        value_el = label_el.find_next_sibling("span")
+        if value_el is not None:
+            details[label_el.get_text(strip=True)] = value_el.get_text(strip=True)
+    return details
+
+
+def detail_value(details: Dict[str, str], keyword: str) -> Optional[str]:
+    """Return the value whose label contains keyword (case-insensitive)."""
+    for label, value in details.items():
+        if keyword.lower() in label.lower():
+            return value
+    return None
+
+
+def first_number(text: Optional[str]) -> Optional[int]:
+    """Return the first integer found in text, or None."""
+    match = re.search(r"\d+", text or "")
+    return int(match.group()) if match else None
+
+
+def first_decimal(text: Optional[str]) -> Optional[float]:
+    """Return the first decimal number found in text, or None."""
+    match = re.search(r"\d+(?:\.\d+)?", text or "")
+    return float(match.group()) if match else None
+
+
+def unique_ids(items: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Make every 'id' unique by suffixing duplicates with a counter."""
+    seen = set()
+    for item in items:
+        base = item["id"]
+        counter = 2
+        while item["id"] in seen:
+            item["id"] = f"{base}-{counter}"
+            counter += 1
+        seen.add(item["id"])
+    return items
+
 
 def generate_hash(filepath: str) -> str:
-    with open(filepath, 'rb') as f:
+    """SHA-256 of a file, used for the manifest integrity check."""
+    with open(filepath, "rb") as f:
         return hashlib.sha256(f.read()).hexdigest()
 
-def main():
-    import os
-    os.makedirs('parts', exist_ok=True)
-    os.makedirs('parts/meta', exist_ok=True)
-    
-    blades = scrape_blades()
-    ratchets = scrape_ratchets()
-    bits = scrape_bits()
-    
-    with open('parts/blades-v2.json', 'w') as f:
-        json.dump(blades, f, indent=2)
-    with open('parts/ratchets-v2.json', 'w') as f:
-        json.dump(ratchets, f, indent=2)
-    with open('parts/bits-v2.json', 'w') as f:
-        json.dump(bits, f, indent=2)
-    
+
+def series_for(code: str) -> str:
+    """Map a product code (BX-01, UXG-30, ...) to its series name."""
+    if re.match(r"^(BXG|UXG|CXG)", code):
+        return "COLLABORATION"
+    return code.split("-")[0] if "-" in code else ""
+
+
+def parse_blade(card: Tag) -> Optional[Dict[str, Any]]:
+    """Build a blade record from one blade card."""
+    name = card_name(card)
+    if not name:
+        return None
+    details = card_details(card)
+    text = card.get_text(" ", strip=True)
+    hidden = card.find("div", class_="hidden")
+    hidden_text = hidden.get_text(" ", strip=True) if hidden else ""
+
+    code = detail_value(details, "Code") or visible_code(card)
+    abbr_match = re.search(r"\(([^)]+)\) is a", text)
+    abbreviation = abbr_match.group(1) if abbr_match else "".join(c for c in name if c.isupper())[:6]
+    contact_match = re.search(r"(\d+)\s*blade contact points", text)
+    sample_match = re.search(r"(\d+)\s*筆", text)
+    weight_badge = card.find("span", class_="tabular-nums")
+    weight = first_decimal(weight_badge.get_text(strip=True) if weight_badge else None)
+    if weight is None:
+        weight = first_decimal(detail_value(details, "Weight"))
+    if weight is None:
+        listed = re.search(r"listed weight is (\d+(?:\.\d+)?)\s*g", text)
+        weight = float(listed.group(1)) if listed else None
+    spin = "LEFT" if "Left-spin" in hidden_text else "RIGHT"
+
+    return {
+        "id": name.lower().replace(" ", "").replace(".", "").replace("-", ""),
+        "name": name,
+        "abbreviation": abbreviation,
+        "type": card_type(card),
+        "weight": weight if weight is not None else 0.0,
+        "weightRange": None,
+        "code": code,
+        "spinDirection": spin,
+        "contactPoints": int(contact_match.group(1)) if contact_match else 0,
+        "series": series_for(code),
+        "releaseDate": "2024-01-01",
+        "isLeftSpin": spin == "LEFT",
+        "isFused": False,
+        "communityMeasured": "實測" in text,
+        "sampleCount": int(sample_match.group(1)) if sample_match else None,
+        "source": "beybladehub.app",
+    }
+
+
+def parse_ratchet(card: Tag) -> Optional[Dict[str, Any]]:
+    """Build a ratchet record from one ratchet card."""
+    details = card_details(card)
+    hidden = card.find("div", class_="hidden")
+    code_el = hidden.select_one('span[translate="no"]') if hidden else None
+    code = code_el.get_text(strip=True) if code_el else card_name(card)
+    if not code:
+        return None
+    text = card.get_text(" ", strip=True)
+    included = sorted({m.group(0) for m in PART_CODE_RE.finditer(text)})
+
+    return {
+        "id": code.lower(),
+        "code": code,
+        "type": card_type(card),
+        "height": first_number(detail_value(details, "Height")) or 0,
+        "contactPoints": first_number(detail_value(details, "Contact")) or 0,
+        "weightClass": detail_value(details, "Weight") or "",
+        "includedProducts": included,
+        "isSimple": "Simple" in text or "簡易" in text,
+        "isMetal": "Metal" in text or code.startswith("M-"),
+    }
+
+
+def parse_bit(card: Tag) -> Optional[Dict[str, Any]]:
+    """Build a bit record from one bit card."""
+    code = card_name(card)
+    if not code:
+        return None
+    details = card_details(card)
+    hidden = card.find("div", class_="hidden")
+    name_el = hidden.select_one('span[translate="no"]') if hidden else None
+    name = name_el.get_text(strip=True) if name_el else code
+    tip_el = hidden.find("span", string=re.compile(r"\btip$")) if hidden else None
+    if tip_el is None and hidden is not None:
+        tip_el = next((s for s in hidden.find_all("span") if re.search(r"\btip$", s.get_text(" ", strip=True))), None)
+    tip_words = tip_el.get_text(" ", strip=True).split() if tip_el else []
+    tip_shape = tip_words[0].upper() if len(tip_words) > 1 else "UNKNOWN"
+    text = card.get_text(" ", strip=True)
+    included = sorted({m.group(0) for m in PART_CODE_RE.finditer(text)})
+
+    return {
+        "id": code.lower(),
+        "code": code,
+        "name": name,
+        "type": card_type(card),
+        "tipShape": tip_shape,
+        "gearTeeth": first_number(detail_value(details, "GEAR")),
+        "shaftWidth": first_number(detail_value(details, "SHAFT")),
+        "height": detail_value(details, "Height") or "",
+        "weightClass": detail_value(details, "Weight") or "",
+        "xDashBehavior": "",
+        "includedProducts": included,
+        "isFused": "Fused" in text or "融合" in text,
+        "switchableHeight": "↔" in text,
+    }
+
+
+def scrape_category(path: str, prefix: str, parser: Callable[[Tag], Optional[Dict[str, Any]]]) -> List[Dict[str, Any]]:
+    """Fetch one listing page and parse every card whose id starts with prefix-."""
+    print(f"Scraping {path}...")
+    soup = fetch_page(f"{BASE_URL}/{path}")
+    cards = soup.find_all("div", id=re.compile(rf"^{prefix}-"))
+    print(f"Found {len(cards)} {path} cards")
+
+    items: List[Dict[str, Any]] = []
+    for card in cards:
+        try:
+            item = parser(card)
+        except Exception as e:
+            print(f"Error parsing {prefix} card: {e}")
+            continue
+        if item:
+            items.append(item)
+    print(f"Scraped {len(items)} {path}")
+    return unique_ids(items)
+
+
+def write_json(path: str, data: List[Dict[str, Any]]) -> None:
+    """Write data as UTF-8 JSON, keeping the existing file if data is empty."""
+    if not data:
+        print(f"WARNING: no data scraped for {path}; keeping the existing file")
+        return
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2, ensure_ascii=False)
+    print(f"Wrote {len(data)} records to {path}")
+
+
+def main() -> None:
+    """Scrape all three categories and write them under parts/."""
+    os.makedirs(os.path.join(OUTPUT_DIR, "meta"), exist_ok=True)
+
+    blades = scrape_category("blades", "blade", parse_blade)
+    ratchets = scrape_category("ratchets", "ratchet", parse_ratchet)
+    bits = scrape_category("bits", "bit", parse_bit)
+
+    write_json(os.path.join(OUTPUT_DIR, "blades-v2.json"), blades)
+    write_json(os.path.join(OUTPUT_DIR, "ratchets-v2.json"), ratchets)
+    write_json(os.path.join(OUTPUT_DIR, "bits-v2.json"), bits)
     print("Done! Files written to parts/")
+
 
 if __name__ == "__main__":
     main()
-    
-    rows = table.find('tbody').find_all('tr')
-    for row in rows:
-        cols = row.find_all('td')
-        if len(cols) < 5:
-            continue
-        
-        code = cols[0].get_text(strip=True)
-        type_str = cols[1].get_text(strip=True).upper()
-        weight_str = cols[2].get_text(strip=True).replace('Weight ', '')
-        contact_pts_text = cols[3].get_text(strip=True).replace('Contact points ', '')
-        height_str = cols[4].get_text(strip=True).replace('Height ', '').replace('dmm', '').strip()
-        included_text = cols[5].get_text(strip=True) if len(cols) > 5 else ''
-        
-        height = int(re.search(r'\d+', height_str).group()) if re.search(r'\d+', height_str) else 0
-        contact_points = int(contact_pts_text) if contact_pts_text.isdigit() else 0
-        
-        is_simple = 'Simple' in row.get_text() or '簡易' in row.get_text()
-        is_metal = 'Metal' in type_str or 'M-' in code
-        
-        ratchets.append({
-            "id": code.replace('-', '-').lower(),
-            "code": code,
-            "type": type_str,
-            "height": height,
-            "contactPoints": contact_points,
-            "weightClass": weight_str,
-            "includedProducts": parse_code_included(included_text),
-            "isSimple": is_simple,
-            "isMetal": is_metal
-        })
-    
-    print(f"Scraped {len(ratchets)} ratchets")
-    return ratchets
-def parse_code_included(text: str) -> List[str]:
-    codes = re.findall(r'(BX|UX|CX|BXG|UXG|CXG|M)-\d+[A-Z0-9-]*', text)
-    return list(set(codes))

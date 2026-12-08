@@ -57,10 +57,17 @@ jobs:
             echo "No changes to commit"
           fi
 
+      - name: Stage Pages site
+        run: |
+          rm -rf site
+          mkdir -p site
+          cp manifest.json schema-v1.json site/
+          cp -r parts site/parts
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: site
 
       - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v4

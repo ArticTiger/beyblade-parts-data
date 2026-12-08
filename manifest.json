@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "dataVersion": "2026.12.08",
-  "lastUpdated": "2026-12-08T15:31:38.793934Z",
+  "lastUpdated": "2026-12-08T15:32:00.165315Z",
   "parts": {
     "blades": {
       "file": "parts/blades-v2.json",
@@ -39,11 +39,11 @@
   "minAppVersion": "1.0.0",
   "changelog": "Auto-generated from BeybladeHub scrape",
   "integrity": {
-    "blades-v2.json": "sha256:be0a839b7b764cfe60466314c84eadb28e7078389682149c414829a0b686aab9",
-    "ratchets-v2.json": "sha256:2d3ca887b75b3eca3299df80411ef4bbb12f7db3e68b9419ccd964f1b57cca61",
-    "bits-v2.json": "sha256:3db87c29120282b38a1ac3cb753ce111f1ad8cec714651e499036966e1a6793c",
-    "accessories-v1.json": "sha256:d8c5652ffe8a7be16826858a3bf4f66de7f6241b5bde3b091d20bbdb229e44c0",
-    "meta-v3.json": "sha256:03f40bdfa309c481d6eaef9245207645909a7d9b9919873d43dbc788e7629c96",
-    "bit-code-map-v1.json": "sha256:2c8078a79760302e4cc2bf1c0515c1c9ecd60930fed907c915e85b522dc46f03"
+    "blades-v2.json": "sha256:53e1becac0aff3818b0e7ca4dcb7c0842e5d2fbcfc52395f60b0406d168a88a9",
+    "ratchets-v2.json": "sha256:d4136e3c9ca720ccb055da471f94a7f4322a94509a87bfdd7a198e058051c21b",
+    "bits-v2.json": "sha256:04059db88e574010e5d46033a6bd892ca76b10a0508f236cb37494df23306551",
+    "accessories-v1.json": "sha256:652c27a038aba65a7febe18622718701c96475b4b9e12d70193fc548ee0f7ff6",
+    "meta-v3.json": "sha256:9a8a80b5210fe745615d77274f23c8de40012026387558a863eedc5775a5c422",
+    "bit-code-map-v1.json": "sha256:cdb1f87c5e44210550857ff85495a1518a36d57f049085a954628c6490b60742"
   }
 }

@@ -15,12 +15,31 @@ def validate_file(filepath: Path, schema: dict, definition_name: str):
         data = json.load(f)
     
     # Validate each item against the specific definition
-    validator = jsonschema.Draft7Validator(schema)
-    schema_with_def = {
-        "type": "array",
-        "items": {"$ref": f"#/definitions/{definition_name}"}
-    }
-    
+    # Validate every item against its own definition. The root schema is a oneOf over
+    # all definitions, so validating the whole file against it always fails.
+    if definition_name == "metaObject":
+        # meta-v3.json is a single object of named lists (blades, ratchets, bits, ...).
+        item_schema = {
+            "$schema": schema.get("$schema"),
+            "definitions": schema["definitions"],
+            "type": "object",
+            "properties": {
+                "blades": {"type": "array", "items": {"$ref": "#/definitions/metaBlade"}},
+                "ratchets": {"type": "array", "items": {"$ref": "#/definitions/metaRatchet"}},
+                "bits": {"type": "array", "items": {"$ref": "#/definitions/metaBit"}},
+                "assistBlades": {"type": "array"},
+                "lockChips": {"type": "array"},
+                "overBlades": {"type": "array"},
+            },
+        }
+    else:
+        item_schema = {
+            "$schema": schema.get("$schema"),
+            "definitions": schema["definitions"],
+            "type": "array",
+            "items": {"$ref": f"#/definitions/{definition_name}"},
+        }
+    validator = jsonschema.Draft7Validator(item_schema)
     errors = list(validator.iter_errors(data))
     if errors:
         print(f"❌ {filepath.name}: {len(errors)} validation errors")
@@ -40,7 +59,7 @@ def main():
         ("parts/ratchets-v2.json", "ratchet"),
         ("parts/bits-v2.json", "bit"),
         ("parts/accessories-v1.json", "accessory"),
-        ("parts/meta/meta-v3.json", "metaBlade"),
+        ("parts/meta/meta-v3.json", "metaObject"),
         ("parts/meta/bit-code-map-v1.json", "bitCodeMap"),
     ]
     

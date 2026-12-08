@@ -125,11 +125,54 @@ def generate_hash(filepath: str) -> str:
         return hashlib.sha256(f.read()).hexdigest()
 
 
-def series_for(code: str) -> str:
-    """Map a product code (BX-01, UXG-30, ...) to its series name."""
+SERIES_ENUM = ("BX", "UX", "CX", "COLLABORATION", "REISSUE")
+BADGE_SERIES = {"BX": "BX", "UX": "UX", "CX": "CX"}
+
+
+def series_for(code: str, badge: str = "") -> str:
+    """Map a product code (BX-01, UXG-30, ...) or visible series badge to a Series enum value.
+
+    The app parses series with Series.valueOf, so the result must always be one of SERIES_ENUM.
+    The visible badge is authoritative; the code prefix is the fallback; anything else is BX,
+    the series BeybladeHub shows for those cards.
+    """
     if re.match(r"^(BXG|UXG|CXG)", code):
         return "COLLABORATION"
-    return code.split("-")[0] if "-" in code else ""
+    if badge in BADGE_SERIES:
+        return BADGE_SERIES[badge]
+    prefix = code.split("-")[0] if "-" in code else ""
+    if prefix in BADGE_SERIES:
+        return prefix
+    return "BX"
+
+
+def visible_series_badge(card: Tag) -> str:
+    """Return the series badge (BX / UX / CX) shown on the card, or ''."""
+    hidden = card.find("div", class_="hidden")
+    for span in card.find_all("span"):
+        if hidden is not None and any(parent is hidden for parent in span.parents):
+            continue
+        text = span.get_text(strip=True)
+        if text in BADGE_SERIES:
+            return text
+    return ""
+
+
+def contact_points(match: Optional["re.Match[str]"]) -> int:
+    """Blade contact points from the 'N blade contact points' sentence, 0 when absent or out of range.
+
+    Valid values are 0-10 (schema). A larger number means the page text matched some other stat,
+    so it is discarded rather than stored.
+    """
+    if not match:
+        return 0
+    value = int(match.group(1))
+    return value if 0 <= value <= 10 else 0
+
+
+def safe_id(text: str) -> str:
+    """Lowercase id limited to [a-z0-9-], as required by the schema."""
+    return re.sub(r"[^a-z0-9-]", "", text.lower().replace(" ", "-"))
 
 
 def parse_blade(card: Tag) -> Optional[Dict[str, Any]]:
@@ -145,6 +188,7 @@ def parse_blade(card: Tag) -> Optional[Dict[str, Any]]:
     code = detail_value(details, "Code") or visible_code(card)
     abbr_match = re.search(r"\(([^)]+)\) is a", text)
     abbreviation = abbr_match.group(1) if abbr_match else "".join(c for c in name if c.isupper())[:6]
+    abbreviation = abbreviation[:10]  # schema maxLength is 10; assist blades show a long id here
     contact_match = re.search(r"(\d+)\s*blade contact points", text)
     sample_match = re.search(r"(\d+)\s*筆", text)
     weight_badge = card.find("span", class_="tabular-nums")
@@ -157,7 +201,7 @@ def parse_blade(card: Tag) -> Optional[Dict[str, Any]]:
     spin = "LEFT" if "Left-spin" in hidden_text else "RIGHT"
 
     return {
-        "id": name.lower().replace(" ", "").replace(".", "").replace("-", ""),
+        "id": safe_id(name.replace(" ", "").replace(".", "")),
         "name": name,
         "abbreviation": abbreviation,
         "type": card_type(card),
@@ -165,8 +209,8 @@ def parse_blade(card: Tag) -> Optional[Dict[str, Any]]:
         "weightRange": None,
         "code": code,
         "spinDirection": spin,
-        "contactPoints": int(contact_match.group(1)) if contact_match else 0,
-        "series": series_for(code),
+        "contactPoints": contact_points(contact_match),
+        "series": series_for(code, visible_series_badge(card)),
         "releaseDate": "2024-01-01",
         "isLeftSpin": spin == "LEFT",
         "isFused": False,
@@ -213,7 +257,7 @@ def parse_bit(card: Tag) -> Optional[Dict[str, Any]]:
     if tip_el is None and hidden is not None:
         tip_el = next((s for s in hidden.find_all("span") if re.search(r"\btip$", s.get_text(" ", strip=True))), None)
     tip_words = tip_el.get_text(" ", strip=True).split() if tip_el else []
-    tip_shape = tip_words[0].upper() if len(tip_words) > 1 else "UNKNOWN"
+    tip_shape = tip_words[0].upper().replace("-", "_") if len(tip_words) > 1 else "UNKNOWN"
     text = card.get_text(" ", strip=True)
     included = sorted({m.group(0) for m in PART_CODE_RE.finditer(text)})
 

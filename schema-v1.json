@@ -13,7 +13,7 @@
         "type": { "type": "string", "enum": ["ATTACK", "DEFENSE", "STAMINA", "BALANCE"] },
         "weight": { "type": "number", "minimum": 0 },
         "weightRange": { "type": ["string", "null"] },
-        "code": { "type": "string", "pattern": "^(BX|UX|CX|BXG|UXG|CXG|M)-\\d+(-[A-Z0-9]+)?$" },
+        "code": { "type": "string", "pattern": "^((BX|UX|CX|BXG|UXG|CXG|BXA|M)-\\d+(-[A-Z0-9]+)?)?$" },
         "spinDirection": { "type": "string", "enum": ["RIGHT", "LEFT"] },
         "contactPoints": { "type": "integer", "minimum": 0, "maximum": 10 },
         "series": { "type": "string", "enum": ["BX", "UX", "CX", "COLLABORATION", "REISSUE"] },

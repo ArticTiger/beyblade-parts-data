@@ -33,8 +33,8 @@
     "contactPoints": 0,
     "weightClass": "8-",
     "includedProducts": [
-      "UX-12",
-      "CX-06"
+      "CX-06",
+      "UX-12"
     ],
     "isSimple": false,
     "isMetal": false
@@ -47,9 +47,9 @@
     "contactPoints": 1,
     "weightClass": "6-",
     "includedProducts": [
+      "CX-00",
       "CX-13",
-      "CX-16",
-      "CX-00"
+      "CX-16"
     ],
     "isSimple": false,
     "isMetal": false
@@ -62,14 +62,14 @@
     "contactPoints": 1,
     "weightClass": "6=",
     "includedProducts": [
+      "BX-00",
       "BX-31",
       "BX-35",
+      "CX-08",
       "UX-01",
       "UX-04",
       "UX-10",
-      "UX-13",
-      "CX-08",
-      "BX-00"
+      "UX-13"
     ],
     "isSimple": false,
     "isMetal": false
@@ -95,9 +95,9 @@
     "contactPoints": 1,
     "weightClass": "7-",
     "includedProducts": [
+      "CX-17",
       "UX-05",
-      "UX-07",
-      "CX-17"
+      "UX-07"
     ],
     "isSimple": false,
     "isMetal": false
@@ -110,11 +110,11 @@
     "contactPoints": 2,
     "weightClass": "6+",
     "includedProducts": [
+      "BX-00",
       "BX-34",
-      "UX-07",
-      "UX-12",
       "CX-06",
-      "BX-00"
+      "UX-07",
+      "UX-12"
     ],
     "isSimple": false,
     "isMetal": false
@@ -174,11 +174,13 @@
     "contactPoints": 3,
     "weightClass": "6+",
     "includedProducts": [
+      "BX-00",
+      "BX-35",
       "BX-53",
+      "BX-53-03",
       "UX-02",
       "UX-05",
-      "UX-17",
-      "BX-00"
+      "UX-17"
     ],
     "isSimple": false,
     "isMetal": false
@@ -198,7 +200,9 @@
       "BX-16",
       "BX-19",
       "BX-20",
-      "BX-24"
+      "BX-24",
+      "BX-53",
+      "BX-53-01"
     ],
     "isSimple": false,
     "isMetal": false
@@ -211,13 +215,13 @@
     "contactPoints": 3,
     "weightClass": "5-",
     "includedProducts": [
-      "BX-55",
       "BX-48",
-      "UX-10",
-      "UX-18",
+      "BX-55",
       "CX-05",
       "CX-08",
-      "CX-17"
+      "CX-17",
+      "UX-10",
+      "UX-18"
     ],
     "isSimple": true,
     "isMetal": false
@@ -279,7 +283,48 @@
     "height": 70,
     "contactPoints": 4,
     "weightClass": "6+",
-    "includedProducts": [],
+    "includedProducts": [
+      "BX-31",
+      "BX-36",
+      "BX-38",
+      "BX-48",
+      "CX-05"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "4-80",
+    "code": "4-80",
+    "type": "DEFENSE",
+    "height": 80,
+    "contactPoints": 4,
+    "weightClass": "7=",
+    "includedProducts": [
+      "BX-03",
+      "BX-05",
+      "BX-08",
+      "BX-13",
+      "BX-14",
+      "BX-17",
+      "BX-21",
+      "BX-24",
+      "BX-53",
+      "BX-53-02"
+    ],
+    "isSimple": false,
+    "isMetal": false
+  },
+  {
+    "id": "5-50",
+    "code": "5-50",
+    "type": "DEFENSE",
+    "height": 50,
+    "contactPoints": 5,
+    "weightClass": "",
+    "includedProducts": [
+      "CX-19"
+    ],
     "isSimple": false,
     "isMetal": false
   },
@@ -289,7 +334,7 @@
     "type": "DEFENSE",
     "height": 60,
     "contactPoints": 5,
-    "weightClass": "6+",
+    "weightClass": "7-",
     "includedProducts": [
       "BX-15",
       "BX-21",
@@ -312,10 +357,10 @@
     "includedProducts": [
       "BX-35",
       "BX-39",
-      "UX-03",
-      "UX-04",
       "CX-09",
-      "CX-18"
+      "CX-18",
+      "UX-03",
+      "UX-04"
     ],
     "isSimple": false,
     "isMetal": false
@@ -403,8 +448,8 @@
     "weightClass": "7=",
     "includedProducts": [
       "BX-48",
-      "UX-06",
-      "CX-05"
+      "CX-05",
+      "UX-06"
     ],
     "isSimple": false,
     "isMetal": false
@@ -418,8 +463,8 @@
     "weightClass": "7+",
     "includedProducts": [
       "BX-46",
-      "UX-10",
-      "CX-08"
+      "CX-08",
+      "UX-10"
     ],
     "isSimple": false,
     "isMetal": false
@@ -486,8 +531,8 @@
     "contactPoints": 9,
     "weightClass": "4+",
     "includedProducts": [
-      "UX-16",
-      "CX-17"
+      "CX-17",
+      "UX-16"
     ],
     "isSimple": true,
     "isMetal": false
@@ -500,9 +545,9 @@
     "contactPoints": 9,
     "weightClass": "6+",
     "includedProducts": [
+      "CX-06",
       "UX-07",
-      "UX-18",
-      "CX-06"
+      "UX-18"
     ],
     "isSimple": false,
     "isMetal": false
@@ -531,8 +576,10 @@
     "type": "STAMINA",
     "height": 65,
     "contactPoints": 0,
-    "weightClass": "-",
-    "includedProducts": [],
+    "weightClass": "",
+    "includedProducts": [
+      "M-65"
+    ],
     "isSimple": true,
     "isMetal": true
   },
@@ -545,7 +592,8 @@
     "weightClass": "11-",
     "includedProducts": [
       "BX-44",
-      "CX-11"
+      "CX-11",
+      "M-85"
     ],
     "isSimple": true,
     "isMetal": true

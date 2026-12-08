@@ -18,9 +18,14 @@ def file_hash(path: Path) -> str:
         return hashlib.sha256(f.read()).hexdigest()
 
 def count_items(path: Path) -> int:
-    with open(path) as f:
+    """Number of records in a file. Lists count their items; meta-v3 (an object of lists) counts all lists."""
+    with open(path, encoding="utf-8") as f:
         data = json.load(f)
-        return len(data) if isinstance(data, list) else 0
+    if isinstance(data, list):
+        return len(data)
+    if isinstance(data, dict):
+        return sum(len(v) for v in data.values() if isinstance(v, list))
+    return 0
 
 def main():
     parts_files = {
